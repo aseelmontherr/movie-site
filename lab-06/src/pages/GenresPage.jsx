@@ -11,7 +11,7 @@ function GenresPage({ movies }) {
         <h1>ז'אנרים</h1>
         <p>בחרו ז'אנר וראו את כל הסרטים שלו.</p>
     </section>
-    <div className="genres_grid">
+    <div className="genres-grid">
         {genres.map(genre => {
             const count = movies.filter(movie => movie.genre === genre).length;
             return (
