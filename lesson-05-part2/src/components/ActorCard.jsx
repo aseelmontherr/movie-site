@@ -1,13 +1,19 @@
 import "./ActorCard.css";
 
-function ActorCard({ fullName, birthYear, country, popularity, oscars, photo }) {
+function ActorCard({ fullName, birthYear, country, popularity, oscars, photo, movieCount }) {
+  const age = new Date().getFullYear()-birthYear;
   return (
     <article className="actor-card">
       <img className="actor-card__photo" src={photo} alt={fullName} />
       <div className="actor-card__body">
         <h3 className="actor-card__name">{fullName}</h3>
         <p className="actor-card__meta">
-          {country} · נולד/ה ב־{birthYear}
+          {country} · גיל {age}
+        </p>
+
+        <p className="actor-card__movies">
+          {movieCount === 1 ?
+            "סרט אחד בקטלוג" : `${movieCount} סרטים בקטלוג`}
         </p>
         <div className="actor-card__footer">
           <span className="actor-card__popularity">פופולריות {popularity}</span>
